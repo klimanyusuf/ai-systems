@@ -1,6 +1,37 @@
 # AI systems: five production-style services
 
-Five AI services built the way they would be run in production. Each is a FastAPI service with a state store, failover, validated model output, an eval gate, and a skill registry. They share one core library.
+## Goal
+
+Show, in working code, how an AI feature should be built to run in production rather than in a notebook. Each system answers the questions a production team has to answer:
+
+- **What happens when the model is down, slow, or wrong?** Failover to a deterministic path, circuit breakers, schema-validated output.
+- **What happens when a dependency fails mid-request?** Degraded answers, leases and retries, dead-letter queues.
+- **How do you ship a change safely?** Labeled evals as a CI gate, promotion gates, canary rollout with automatic rollback.
+- **How do you scale and protect the data?** Sharding by consistent hash, idempotent writes, permission profiles, injection guards.
+
+Each system is a FastAPI service with a state store, failover, validated model output, an eval gate, and a skill registry. They share one core library.
+
+## How the systems fit together
+
+```
+           +----------------------- packages/aisys_core -----------------------+
+           | llm failover | circuit breaker | retry | hash ring | evals | skills | tracing |
+           +----------------------------------------------------------------------+
+                ^           ^            ^            ^            ^
+   01 RAG QA ---+   02 Triage -+  03 Invoice jobs -+  04 MLOps -----+  05 Agent --+
+   (shards)         (idempotent)  (durable queue)     (registry,       (tools,
+                                                       canary, drift)   permissions)
+```
+
+Every system follows the same five rules: model output is untrusted and validated; each runs without an API key; writes are idempotent; failures have a defined recovery; quality is gated in CI.
+
+## Per-system READMEs
+
+- [01 RAG document QA](01-rag-doc-qa/README.md): ingest documents and ask questions, with cited answers and a shard-outage drill.
+- [02 Ticket triage](02-ticket-triage/README.md): classify tickets into queue and priority with validated output.
+- [03 Invoice extraction jobs](03-invoice-extraction-jobs/README.md): submit invoices as jobs, run batches on demand, retry and dead-letter failures.
+- [04 MLOps model serving](04-mlops-model-serving/README.md): train, promote, canary and monitor a fraud model.
+- [05 Agent harness](05-agent-harness/README.md): a bounded tool-using agent with permissions, guards and traces.
 
 | # | System | What it shows | Port |
 |---|---|---|---|
