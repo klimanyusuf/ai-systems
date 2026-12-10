@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aisys-core"
+version = "0.1.0"
+description = "Shared LLM failover, circuit breakers, sharding, evals, skills and tracing"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["aisys_core*"]

@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e packages/aisys_core pytest
+      - run: pytest -q packages/aisys_core/tests
+
+  systems:
+    needs: core
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - 01-rag-doc-qa
+          - 02-ticket-triage
+          - 03-invoice-extraction-jobs
+          - 04-mlops-model-serving
+          - 05-agent-harness
+    env:
+      AISYS_LLM_MODE: offline   # CI never calls a live model; evals are deterministic
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e packages/aisys_core
+      - run: pip install -r ${{ matrix.project }}/requirements.txt
+      - name: Unit and API tests
+        working-directory: ${{ matrix.project }}
+        run: pytest -q
+      - name: Eval gate
+        working-directory: ${{ matrix.project }}
+        run: python -m evals.run
+
+  docker:
+    needs: systems
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        image:
+          - { dockerfile: 01-rag-doc-qa/Dockerfile, name: rag-doc-qa }
+          - { dockerfile: 02-ticket-triage/Dockerfile, name: ticket-triage }
+          - { dockerfile: 03-invoice-extraction-jobs/Dockerfile, name: invoice-jobs }
+          - { dockerfile: 04-mlops-model-serving/Dockerfile, name: fraud-serving }
+          - { dockerfile: 05-agent-harness/Dockerfile, name: agent-harness }
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f ${{ matrix.image.dockerfile }} -t ${{ matrix.image.name }} .

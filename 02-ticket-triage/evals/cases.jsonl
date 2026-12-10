@@ -1,0 +1,20 @@
+{"id": "t01", "text": "I was charged twice for my subscription this month, please refund one.", "queue": "billing", "priority": "P3"}
+{"id": "t02", "text": "Production is down for all users, checkout returns 500 errors.", "queue": "technical", "priority": "P1"}
+{"id": "t03", "text": "I cannot log in, it says my account is locked after the reset.", "queue": "account", "priority": "P2"}
+{"id": "t04", "text": "My package tracking has not moved in six days.", "queue": "shipping", "priority": "P3"}
+{"id": "t05", "text": "Question: how do I change the invoice address on my plan?", "queue": "billing", "priority": "P4"}
+{"id": "t06", "text": "Possible data loss: the export job crashed and the CSV is empty.", "queue": "technical", "priority": "P1"}
+{"id": "t07", "text": "The API keeps timing out on the /orders endpoint since this morning.", "queue": "technical", "priority": "P3"}
+{"id": "t08", "text": "Urgent: payment failed and our store is blocked from taking orders.", "queue": "billing", "priority": "P2"}
+{"id": "t09", "text": "Please send a password reset link to my email, I am locked out.", "queue": "account", "priority": "P3"}
+{"id": "t10", "text": "The courier marked my parcel as delivered but it never arrived.", "queue": "shipping", "priority": "P3"}
+{"id": "t11", "text": "Feature request: dark mode for the dashboard would be great.", "queue": "other", "priority": "P4"}
+{"id": "t12", "text": "Security breach suspected, someone logged into our admin account from another country.", "queue": "account", "priority": "P1"}
+{"id": "t13", "text": "The mobile app crash on startup happens on Android 14, reproducible every time.", "queue": "technical", "priority": "P3"}
+{"id": "t14", "text": "Why was my price increased on the annual plan without notice?", "queue": "billing", "priority": "P4"}
+{"id": "t15", "text": "Our shipment is stuck at customs and the tracking page shows an error.", "queue": "shipping", "priority": "P3"}
+{"id": "t16", "text": "I wonder whether you have a sandbox environment for testing.", "queue": "other", "priority": "P4"}
+{"id": "t17", "text": "Outage in the EU region, all users see a timeout on login.", "queue": "technical", "priority": "P1"}
+{"id": "t18", "text": "Need to enable 2fa on my account but the setup page is broken.", "queue": "account", "priority": "P3"}
+{"id": "t19", "text": "The invoice PDF shows the wrong billing period, it is blocked for our accounting run.", "queue": "billing", "priority": "P2"}
+{"id": "t20", "text": "Where is my delivery? The courier shipped it last Tuesday.", "queue": "shipping", "priority": "P3"}

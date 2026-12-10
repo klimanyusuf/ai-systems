@@ -1,0 +1,12 @@
+{"id": "q01", "question": "How many days do I have to get a refund?", "expect_doc": "refund-policy"}
+{"id": "q02", "question": "How long does express shipping take?", "expect_doc": "shipping-guide"}
+{"id": "q03", "question": "How often must passwords be rotated?", "expect_doc": "security-policy"}
+{"id": "q04", "question": "When is a post-incident review due?", "expect_doc": "oncall-runbook"}
+{"id": "q05", "question": "How much annual leave do employees accrue?", "expect_doc": "leave-policy"}
+{"id": "q06", "question": "How long are support transcripts kept?", "expect_doc": "data-retention"}
+{"id": "q07", "question": "Are digital licences refundable after the key is revealed?", "expect_doc": "refund-policy"}
+{"id": "q08", "question": "What error rate triggers failover to the standby region?", "expect_doc": "oncall-runbook"}
+{"id": "q09", "question": "Can parental leave be taken as 16 weeks paid?", "expect_doc": "leave-policy"}
+{"id": "q10", "question": "How long are backups kept before they are overwritten?", "expect_doc": "data-retention"}
+{"id": "q11", "question": "Do orders before 2 pm ship the same day?", "expect_doc": "shipping-guide"}
+{"id": "q12", "question": "How fast must a lost device be reported to security?", "expect_doc": "security-policy"}

@@ -1,0 +1,36 @@
+services:
+  rag-doc-qa:
+    build: { context: ., dockerfile: 01-rag-doc-qa/Dockerfile }
+    ports: ["8001:8000"]
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - RAG_ENABLE_ADMIN=${RAG_ENABLE_ADMIN:-0}
+
+  ticket-triage:
+    build: { context: ., dockerfile: 02-ticket-triage/Dockerfile }
+    ports: ["8002:8000"]
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes: ["triage-data:/data"]
+
+  invoice-jobs:
+    build: { context: ., dockerfile: 03-invoice-extraction-jobs/Dockerfile }
+    ports: ["8003:8000"]
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes: ["jobs-data:/data"]
+
+  fraud-serving:
+    build: { context: ., dockerfile: 04-mlops-model-serving/Dockerfile }
+    ports: ["8004:8000"]
+    volumes: ["./04-mlops-model-serving/registry:/models"]
+
+  agent-harness:
+    build: { context: ., dockerfile: 05-agent-harness/Dockerfile }
+    ports: ["8005:8000"]
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+
+volumes:
+  triage-data:
+  jobs-data:
